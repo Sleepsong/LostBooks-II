@@ -1,0 +1,25 @@
+{
+	"required": true,
+	"minVersion": "0.8.5",
+	"package": "toast.lostbooks.mixin",
+	"compatibilityLevel": "JAVA_17",
+	"mixins": [
+		"ComponentUtilsMixin",
+		"EntityMixin",
+		"InventoryChangeTriggerMixin",
+		"MessageArgumentMixin",
+		"ServerGamePacketListenerImplMixin",
+		"ServerPlayerMixin",
+		"SignBlockEntityMixin",
+		"WrittenBookItemMixin"
+	],
+	"client": [
+		"client.BookEditScreenAccessor",
+		"client.BookViewScreenAccessor",
+		"client.ChatListenerMixin",
+		"client.ScreenMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

@@ -1,0 +1,40 @@
+plugins {
+	id 'net.neoforged.moddev'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 21
+}
+
+neoForge {
+	version = neoforge_version
+
+	addModdingDependenciesTo sourceSets.gametest
+
+	mods {
+		lostbooks {
+			sourceSet sourceSets.main
+		}
+		lostbooksWithTests {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.gametest
+		}
+	}
+
+	runs {
+		client {
+			client()
+			loadedMods = [mods.lostbooks]
+		}
+		server {
+			server()
+			loadedMods = [mods.lostbooks]
+			programArgument '--nogui'
+		}
+		gameTestServer {
+			type = 'gameTestServer'
+			loadedMods = [mods.lostbooksWithTests]
+			systemProperty 'neoforge.enabledGameTestNamespaces', mod_id
+		}
+	}
+}

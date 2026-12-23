@@ -1,0 +1,13 @@
+{
+	"item.lostbooks.random_book": "Dusty Book",
+	"item.lostbooks.random_book.tooltip": "Use it to find out what it says",
+	"item.lostbooks.random_book.empty": "This book crumbles to dust, but there is still something left",
+	"item.lostbooks.unique": "Unique",
+	"commands.lostbooks.unknown_book": "There is no book called '%s'",
+	"commands.lostbooks.unknown_tag": "There are no words for the ad-lib tag '%s'",
+	"commands.lostbooks.no_item": "Hold an item in your main hand first",
+	"commands.lostbooks.give": "Gave [%s] to %s",
+	"commands.lostbooks.reset": "%s has forgotten %s unique books",
+	"commands.lostbooks.tags": "There are %s ad-lib tags: %s",
+	"commands.lostbooks.words": "The ad-lib tag %s has %s words: %s"
+}

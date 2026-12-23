@@ -1,0 +1,4 @@
+{
+	"test.custom": ["works"],
+	"test.long": ["a rather long text which does not fit on a line"]
+}

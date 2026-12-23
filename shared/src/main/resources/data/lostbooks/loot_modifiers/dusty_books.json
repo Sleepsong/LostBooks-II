@@ -1,0 +1,13 @@
+{
+	"type": "lostbooks:dusty_books",
+	"conditions": [],
+	"chances": {
+		"minecraft:chests/abandoned_mineshaft": 0.25,
+		"minecraft:chests/desert_pyramid": 0.5,
+		"minecraft:chests/jungle_temple": 0.15,
+		"minecraft:chests/simple_dungeon": 0.5,
+		"minecraft:chests/stronghold_corridor": 0.12,
+		"minecraft:chests/stronghold_crossing": 0.18,
+		"minecraft:chests/stronghold_library": 0.8
+	}
+}

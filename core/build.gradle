@@ -1,0 +1,24 @@
+// Everything which does not need Minecraft. The mods compile these sources into their own jar, so this module merely
+// exists to run the unit tests quickly.
+repositories {
+	mavenCentral()
+}
+
+dependencies {
+	compileOnly 'com.google.code.gson:gson:2.10.1' // Part of Minecraft
+	testImplementation 'com.google.code.gson:gson:2.10.1'
+	testImplementation platform('org.junit:junit-bom:5.10.2')
+	testImplementation 'org.junit.jupiter:junit-jupiter'
+	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+}
+
+tasks.named('test') {
+	useJUnitPlatform()
+	// The included books and words are checked as well.
+	inputs.dir(rootProject.file('shared/src/main/resources')).withPathSensitivity(PathSensitivity.RELATIVE)
+	systemProperty 'lostbooks.resources', rootProject.file('shared/src/main/resources').path
+}

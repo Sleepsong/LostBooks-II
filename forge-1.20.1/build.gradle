@@ -1,0 +1,54 @@
+plugins {
+	id 'net.neoforged.moddev.legacyforge'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.release = 17
+}
+
+legacyForge {
+	version = forge_version
+
+	addModdingDependenciesTo sourceSets.gametest
+
+	mods {
+		lostbooks {
+			sourceSet sourceSets.main
+		}
+		lostbooksWithTests {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.gametest
+		}
+	}
+
+	runs {
+		client {
+			client()
+			loadedMods = [mods.lostbooks]
+		}
+		server {
+			server()
+			loadedMods = [mods.lostbooks]
+			programArgument '--nogui'
+		}
+		gameTestServer {
+			type = 'gameTestServer'
+			loadedMods = [mods.lostbooksWithTests]
+			systemProperty 'forge.enabledGameTestNamespaces', mod_id
+		}
+	}
+}
+
+mixin {
+	add sourceSets.main, 'lostbooks.refmap.json'
+	config 'lostbooks.mixins.json'
+	config 'lostbooks.compat.mixins.json'
+}
+
+dependencies {
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+tasks.named('jar', Jar) {
+	manifest.attributes('MixinConfigs': 'lostbooks.mixins.json,lostbooks.compat.mixins.json')
+}

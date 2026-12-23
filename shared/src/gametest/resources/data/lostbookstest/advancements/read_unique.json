@@ -1,0 +1,8 @@
+{
+	"criteria": {
+		"read": {
+			"trigger": "lostbooks:read_book",
+			"conditions": { "book": "unique/*" }
+		}
+	}
+}
