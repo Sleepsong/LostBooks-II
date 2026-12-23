@@ -2,6 +2,7 @@
 	"required": false,
 	"minVersion": "0.8.5",
 	"package": "toast.lostbooks.mixin.compat",
+	"plugin": "toast.lostbooks.compat.CompatMixinPlugin",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
 		"EasyNpcDialogMixin",

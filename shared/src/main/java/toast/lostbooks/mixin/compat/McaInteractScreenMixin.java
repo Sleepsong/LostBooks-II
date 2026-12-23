@@ -16,7 +16,12 @@ import toast.lostbooks.text.AdLibText;
  * on the version of MCA, so only one of these two applies. Without MCA, this does nothing.
  */
 @Pseudo
-@Mixin(targets = { "net.conczin.mca.client.gui.InteractScreen", "net.mca.client.gui.InteractScreen" }, remap = false)
+@Mixin(targets = {
+		"net.conczin.mca.client.gui.InteractScreen", // since 7.7
+		"net.mca.client.gui.InteractScreen",
+		// The files for 1.20.1 support several mod loaders, whose classes have been moved to different packages.
+		"forge.net.conczin.mca.client.gui.InteractScreen",
+		"forge.net.mca.client.gui.InteractScreen" }, remap = false)
 abstract class McaInteractScreenMixin {
 	@ModifyVariable(method = "setLastPhrase", at = @At("HEAD"), argsOnly = true, ordinal = 0, require = 0, remap = false)
 	private Component lostbooks$resolveAdLibs(Component phrase) {

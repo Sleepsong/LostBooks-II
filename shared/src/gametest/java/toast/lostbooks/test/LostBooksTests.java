@@ -206,6 +206,17 @@ public final class LostBooksTests {
 		return found;
 	}
 
+	/** Otherwise nobody could look up which tags were used, for example in the dialogue of an NPC. */
+	@GameTest(templateNamespace = NAMESPACE, template = TEMPLATE)
+	public static void rawDataKeepsItsTags(GameTestHelper helper) {
+		ServerPlayer player = player(helper);
+		Component data = Component.translatable("commands.data.storage.query", "test:storage", "{text: \"#a; @test.custom;\"}");
+		helper.assertTrue(TextHooks.systemMessage(player, data) == data, "The output of /data was changed");
+		Component other = Component.translatable("commands.help.failed", "@test.custom;");
+		helper.assertTrue(TextHooks.systemMessage(player, other) != other, "The arguments of other messages should be resolved");
+		finish(helper, player);
+	}
+
 	@GameTest(templateNamespace = NAMESPACE, template = TEMPLATE)
 	public static void chestsContainDustyBooks(GameTestHelper helper) {
 		BlockPos pos = new BlockPos(2, 2, 2);
@@ -296,7 +307,8 @@ public final class LostBooksTests {
 		helper.succeed();
 	}
 
-	@GameTest(templateNamespace = NAMESPACE, template = TEMPLATE)
+	/** In a batch of its own, because the mobs and dusty books of other tests might bring back the lost book first. */
+	@GameTest(templateNamespace = NAMESPACE, template = TEMPLATE, batch = "lostBooks")
 	public static void despawnedBooksAreFoundAgain(GameTestHelper helper) {
 		WorldRecords records = Platform.records(helper.getLevel().getServer());
 		BlockPos pos = helper.absolutePos(new BlockPos(2, 2, 2));

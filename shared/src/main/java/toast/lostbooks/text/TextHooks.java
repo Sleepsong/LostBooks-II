@@ -3,6 +3,7 @@ package toast.lostbooks.text;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -44,9 +45,14 @@ public final class TextHooks {
 
 	/** Anything else displayed in the chat or action bar of a player. */
 	public static Component systemMessage(ServerPlayer receiver, Component message) {
-		if (!LostBooksConfig.adLibSystemMessages.getAsBoolean() || !AdLibText.mightContainTags(message))
+		if (!LostBooksConfig.adLibSystemMessages.getAsBoolean() || !AdLibText.mightContainTags(message) || isRawData(message))
 			return message;
 		return oncePerTick(receiver.getServer(), message, GameWords.of(receiver, true));
+	}
+
+	/** The output of /data is there to look at what is really stored, for example the tags in the dialogue of an NPC. */
+	private static boolean isRawData(Component message) {
+		return message.getContents() instanceof TranslatableContents translatable && translatable.getKey().startsWith("commands.data.");
 	}
 
 	/** Text of commands, books, loot tables and the like, at the moment their selectors and scores are inserted. */
