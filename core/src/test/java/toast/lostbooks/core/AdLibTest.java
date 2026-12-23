@@ -64,6 +64,7 @@ class AdLibTest {
 		assertEquals("use @noun; for apple", once.replace("\u200c", ""));
 		assertEquals(once, keep(once));
 		assertEquals("@@unknown;", keep("@@unknown;"));
+		assertEquals("use #a; before @noun;", keep("use #a; before @@noun;").replace("\u200c", ""));
 	}
 
 	@Test

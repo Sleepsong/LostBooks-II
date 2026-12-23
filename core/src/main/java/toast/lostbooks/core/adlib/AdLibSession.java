@@ -47,6 +47,7 @@ public final class AdLibSession {
 	private final UnknownTags unknownTags;
 	private final Map<String, String> variables = new HashMap<>();
 	private int replacements;
+	private boolean hasInsertedWords;
 
 	public AdLibSession(WordLibrary library, RandomGenerator random, SpecialWords special, UnknownTags unknownTags) {
 		this.library = library;
@@ -76,6 +77,7 @@ public final class AdLibSession {
 	 */
 	public List<String> resolve(List<String> texts) {
 		List<String> resolved = null;
+		this.hasInsertedWords = false;
 		for (int i = 0; i < texts.size(); i++) {
 			String before = texts.get(i);
 			String after = mightContainTags(before) ? this.replaceTags(before, 0) : before;
@@ -87,9 +89,9 @@ public final class AdLibSession {
 			}
 		}
 		// Articles only make sense next to generated words, any other text containing "#a;" is not our business.
+		if (!this.hasInsertedWords && this.unknownTags == UnknownTags.KEEP)
+			return resolved == null ? texts : resolved;
 		if (resolved == null) {
-			if (this.unknownTags == UnknownTags.KEEP)
-				return texts;
 			resolved = new ArrayList<>(texts);
 		}
 		insertArticles(resolved);
@@ -115,6 +117,7 @@ public final class AdLibSession {
 			}
 			else {
 				replacement = this.replaceTag(tag, depth);
+				this.hasInsertedWords |= replacement != null;
 			}
 			if (replacement != null) {
 				if (out == null) {

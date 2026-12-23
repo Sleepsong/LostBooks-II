@@ -102,7 +102,7 @@ public final class LostBooksCommand {
 		ItemStack stack = source.getPlayerOrException().getMainHandItem();
 		if (stack.isEmpty())
 			throw NO_ITEM.create();
-		source.sendSuccess(() -> BookStacks.describe(stack, source.registryAccess()), false);
+		source.sendSuccess(() -> Component.translatable("commands.lostbooks.data", stack.getHoverName(), BookStacks.describe(stack, source.registryAccess())), false);
 		return 1;
 	}
 

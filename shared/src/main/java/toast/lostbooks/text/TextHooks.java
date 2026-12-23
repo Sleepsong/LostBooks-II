@@ -50,9 +50,10 @@ public final class TextHooks {
 		return oncePerTick(receiver.getServer(), message, GameWords.of(receiver, true));
 	}
 
-	/** The output of /data is there to look at what is really stored, for example the tags in the dialogue of an NPC. */
+	/** The output of /data and /lostbooks is there to look at what is really stored, for example the dialogue of an NPC. */
 	private static boolean isRawData(Component message) {
-		return message.getContents() instanceof TranslatableContents translatable && translatable.getKey().startsWith("commands.data.");
+		return message.getContents() instanceof TranslatableContents translatable
+				&& (translatable.getKey().startsWith("commands.data.") || translatable.getKey().startsWith("commands.lostbooks."));
 	}
 
 	/** Text of commands, books, loot tables and the like, at the moment their selectors and scores are inserted. */

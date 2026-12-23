@@ -31,6 +31,8 @@ import toast.lostbooks.api.AdLibs;
 import toast.lostbooks.core.adlib.WordFiles;
 import toast.lostbooks.core.book.BookCategory;
 import toast.lostbooks.core.book.BookNode;
+import toast.lostbooks.core.book.BookRules;
+import toast.lostbooks.core.book.BookText;
 import toast.lostbooks.data.WorldRecords;
 import toast.lostbooks.library.BookFinder;
 import toast.lostbooks.library.BookInfo;
@@ -212,6 +214,9 @@ public final class LostBooksTests {
 		ServerPlayer player = player(helper);
 		Component data = Component.translatable("commands.data.storage.query", "test:storage", "{text: \"#a; @test.custom;\"}");
 		helper.assertTrue(TextHooks.systemMessage(player, data) == data, "The output of /data was changed");
+		helper.getLevel().getServer().getCommands().performPrefixedCommand(player.createCommandSourceStack().withPermission(2), "lostbooks tags test.phrase");
+		String words = lastMessage(player, "test.phrase");
+		helper.assertTrue(words != null && words.contains("@noun"), "The words of a tag were changed: " + words);
 		Component other = Component.translatable("commands.help.failed", "@test.custom;");
 		helper.assertTrue(TextHooks.systemMessage(player, other) != other, "The arguments of other messages should be resolved");
 		finish(helper, player);
@@ -246,6 +251,21 @@ public final class LostBooksTests {
 			drop.discard();
 		}
 		finish(helper, player);
+	}
+
+	@GameTest(templateNamespace = NAMESPACE, template = TEMPLATE)
+	public static void allBooksMayContainTags(GameTestHelper helper) {
+		BookText text = BookText.parse("Diary of @hero=noun.name;\n@hero;\nIt @test.custom;, says @hero;. @unknown.tag;", false);
+		ItemStack book = BookFinder.create(new BookNode.Book("common/test", 100, BookRules.DEFAULT, text, ""), null);
+		String author = BookStacks.author(book);
+		helper.assertTrue(!author.contains("@") && BookStacks.title(book).equals("Diary of " + author), "Wrong title or author: " + BookStacks.title(book) + ", " + author);
+		String page = Versioned.pages(book).get(0);
+		helper.assertTrue(page.equals("It works, says " + author + ". @unknown.tag;"), "Wrong text: " + page);
+
+		BookNode.Book howTo = BookFinder.byPath("common/howTo/adLib");
+		String pages = String.join("", Versioned.pages(BookFinder.create(howTo, null))).replace("\u200c", "");
+		helper.assertTrue(pages.contains("@noun.plural;") && pages.contains("#a;"), "The examples of the instructions were replaced: " + pages);
+		helper.succeed();
 	}
 
 	@GameTest(templateNamespace = NAMESPACE, template = TEMPLATE)

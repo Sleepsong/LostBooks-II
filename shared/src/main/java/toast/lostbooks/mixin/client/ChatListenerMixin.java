@@ -14,6 +14,9 @@ import toast.lostbooks.text.AdLibText;
 abstract class ChatListenerMixin {
 	@ModifyVariable(method = "handleSystemMessage", at = @At("HEAD"), argsOnly = true)
 	private Component lostbooks$resolveAdLibs(Component message) {
-		return LostBooksConfig.adLibDialogue.getAsBoolean() ? AdLibText.resolveDisplayed(message, Minecraft.getInstance().player) : message;
+		// If there are tags outside of the language files, the server has seen them and left them alone on purpose.
+		if (!LostBooksConfig.adLibDialogue.getAsBoolean() || AdLibText.mightContainTags(message))
+			return message;
+		return AdLibText.resolveDisplayed(message, Minecraft.getInstance().player);
 	}
 }

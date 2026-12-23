@@ -16,13 +16,24 @@
 weight=100
 
 # comma separated list of entities that can drop this book
-# any entites that extend entities on this list will also be able to drop the book
-# (e.g., entity_list = Creeper,Player)
+# entities can be given by their id, by an entity type tag, or by one of the names used by older versions
+# any entites that extend entities on this list will also be able to drop the book, if you use one of those names
+# (e.g., whitelist = minecraft:creeper,#minecraft:raiders,Player)
 whitelist=Default
 
 # comma separated list of entities that can NOT drop this book
 # only the exact entities will be excluded
 blacklist=
+
+# comma separated list of biomes and biome tags in which this book can be dropped
+# if it is empty, the book can be dropped everywhere
+# (e.g., biomes = minecraft:desert,#minecraft:is_nether)
+biomes=
+
+# the id of an advancement which is granted to everyone who opens this book
+# only applies to books, not to collections
+# (e.g., advancement = my_pack:read_the_diary)
+advancement=
 
 # if this is false, this book will not be sold by a librarian villager.
 # if villager trading is disabled for the category of the book this is in, it will have no effect
@@ -34,5 +45,4 @@ can_buy=true
 # if this is false, the books in this collection may drop in any order
 # only applies to unique collections
 # otherwise, the books will drop in order only if their file names follow the pattern (1.book, 2.book, etc.)
-# currently, this is permanently false
 in_order=true

@@ -8,6 +8,7 @@
 	"commands.lostbooks.no_item": "Hold an item in your main hand first",
 	"commands.lostbooks.give": "Gave [%s] to %s",
 	"commands.lostbooks.reset": "%s has forgotten %s unique books",
+	"commands.lostbooks.data": "[%s] has the following data: %s",
 	"commands.lostbooks.tags": "There are %s ad-lib tags: %s",
 	"commands.lostbooks.words": "The ad-lib tag %s has %s words: %s"
 }

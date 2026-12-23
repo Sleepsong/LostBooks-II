@@ -109,9 +109,11 @@ public final class BookFinder {
 	public static ItemStack create(BookNode.Book book, Entity finder) {
 		boolean unique = book.path().startsWith(BookCategory.UNIQUE.folder + "/");
 		BookText text = book.text();
-		if (book.path().startsWith(BookCategory.AD_LIB.folder + "/")) {
+		boolean adLib = book.path().startsWith(BookCategory.AD_LIB.folder + "/");
+		if (adLib || LostBooksConfig.adLibItems.getAsBoolean()) {
 			SpecialWords words = finder == null || finder.level() == null ? SpecialWords.NONE : GameWords.of(finder, true);
-			text = text.resolve(new AdLibSession(Libraries.words(), ThreadLocalRandom.current(), words, AdLibSession.UnknownTags.MASH));
+			text = text.resolve(new AdLibSession(Libraries.words(), ThreadLocalRandom.current(), words,
+					adLib ? AdLibSession.UnknownTags.MASH : AdLibSession.UnknownTags.KEEP));
 		}
 		return BookStacks.create(GeneratedBook.of(book, text, unique), unique && LostBooksConfig.markUnique.getAsBoolean());
 	}
